@@ -1,0 +1,100 @@
+{
+ "paginas": {
+  "ud01-repositorios/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Git se escribió en unos diez días",
+    "texto": "En abril de 2005 el núcleo Linux se quedó sin su herramienta de control de versiones, BitKeeper. Linus Torvalds escribió la primera versión de Git en unos días y a los dos meses ya gestionaba el código del kernel.",
+    "fuente": "Wikipedia · Git",
+    "url": "https://es.wikipedia.org/wiki/Git"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Código guardado mil años en el Ártico",
+    "texto": "En 2020 GitHub archivó 21 TB de repositorios públicos en película especial dentro de una mina en Svalbard (Noruega), diseñada para durar mil años.",
+    "fuente": "GitHub Archive Program · Arctic Code Vault",
+    "url": "https://archiveprogram.github.com/arctic-vault/"
+   }
+  ],
+  "ud02-validacion/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "«Lint» es pelusa",
+    "texto": "Stephen Johnson escribió lint en Bell Labs en 1978 para encontrar errores en programas en C. Le puso el nombre de la pelusa que se queda en la ropa: pequeños fallos que conviene quitar.",
+    "fuente": "Wikipedia · Lint",
+    "url": "https://es.wikipedia.org/wiki/Lint"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "goto fail",
+    "texto": "En 2014 Apple tuvo que corregir un fallo grave de SSL en iOS y macOS: una línea «goto fail;» duplicada hacía saltar la verificación de certificados. Un linter que avisa de código inalcanzable lo habría detectado.",
+    "fuente": "ImperialViolet · Apple's SSL/TLS bug",
+    "url": "https://www.imperialviolet.org/2014/02/22/applebug.html"
+   }
+  ],
+  "ud03-pipelines/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "«Integración continua» es de 1991",
+    "texto": "Grady Booch usó la expresión en 1991, y Extreme Programming la convirtió en práctica a finales de los 90: integrar el trabajo de todos varias veces al día.",
+    "fuente": "Wikipedia · Integración continua",
+    "url": "https://es.wikipedia.org/wiki/Integraci%C3%B3n_continua"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una acción de GitHub comprometida",
+    "texto": "En marzo de 2025 atacantes modificaron la acción tj-actions/changed-files, usada por miles de repositorios, para que imprimiera los secretos de la pipeline en los logs. La CISA recomendó fijar las acciones por su hash de commit.",
+    "fuente": "CISA · Supply chain compromise of tj-actions/changed-files",
+    "url": "https://cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066"
+   }
+  ],
+  "ud04-artefactos/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "MAYOR.MENOR.PARCHE",
+    "texto": "El versionado semántico lo propuso Tom Preston-Werner, cofundador de GitHub: subes la versión mayor si rompes compatibilidad, la menor si añades funciones y el parche si solo corriges.",
+    "fuente": "Semantic Versioning",
+    "url": "https://semver.org/lang/es/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "SolarWinds: el artefacto envenenado",
+    "texto": "En 2020 atacantes entraron en el sistema de compilación de SolarWinds e insertaron una puerta trasera en las actualizaciones firmadas de su producto Orion. Unos 18 000 clientes descargaron el artefacto infectado.",
+    "fuente": "Dark Reading · 18,000 organizations possibly compromised",
+    "url": "https://www.darkreading.com/attacks-breaches/18000-organizations-possibly-compromised-in-massive-supply-chain-cyberattack-/d/d-id/1339716"
+   }
+  ],
+  "ud05-rama-estable/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "De master a main",
+    "texto": "En octubre de 2020 GitHub cambió el nombre por defecto de la rama principal de los repositorios nuevos de master a main.",
+    "fuente": "GitHub · Renaming the default branch",
+    "url": "https://github.com/github/renaming"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Medio segundo que salvó Linux",
+    "texto": "En marzo de 2024 el ingeniero Andres Freund notó que SSH tardaba medio segundo más de lo normal. Investigando descubrió una puerta trasera en xz utils que iba a llegar a las versiones estables de varias distribuciones.",
+    "fuente": "Wikipedia · XZ Utils backdoor",
+    "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor"
+   }
+  ],
+  "ud06-comunicacion/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Postmortems sin culpables",
+    "texto": "Google describe en su libro de SRE la cultura de postmortem sin culpa (blameless): tras un incidente se busca qué falló en el sistema, no a quién castigar, para que la gente cuente lo que pasó.",
+    "fuente": "Google SRE Book · Postmortem culture",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "GitLab retransmitió su peor día",
+    "texto": "En enero de 2017 un administrador de GitLab borró por error la base de datos de producción y cinco sistemas de copia fallaron. La empresa retransmitió en directo la recuperación y publicó un informe detallado.",
+    "fuente": "GitLab · Postmortem of database outage of January 31",
+    "url": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
+   }
+  ]
+ }
+}

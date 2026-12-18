@@ -1,0 +1,15 @@
+{{- /*
+  Enlaza un concepto con otro módulo del curso de especialización (params.modulos de hugo.toml).
+  Uso: {{< relacion "integracion" "ud02-pipelines/ud02-teoria/#3-etapas|UD02 · Etapas de un pipeline" ... >}}
+  Primer parámetro: clave del módulo; los siguientes, «ruta|texto».
+*/ -}}
+{{- $mod := .Get 0 -}}
+{{- $m := index site.Params.modulos $mod -}}
+{{- if not $m -}}{{- errorf "relacion: módulo desconocido '%s' (añádelo a params.modulos)" $mod -}}{{- end -}}
+<aside class="sad-relacion">
+  <span class="sad-relacion-tit">Continúa en {{ $m.nombre }}</span>
+  {{- range after 1 .Params -}}
+    {{- $p := split . "|" -}}
+    <a href="{{ $m.url }}{{ index $p 0 }}" target="_blank" rel="noopener">{{ index $p 1 | default (index $p 0) }}</a>
+  {{- end -}}
+</aside>

@@ -1,0 +1,69 @@
+# Laboratorio de enrutamiento dinámico (UD06 · práctica 6.1)
+#   r1, r2: routers de la oficina de Alicante (AS 65050), unidos por OSPF
+#   r3:     router del proveedor / borde de la nube (AS 64512)
+#   pc:     un equipo de la oficina · web: un servidor «en la nube»
+name: frr-lab
+
+x-router: &router
+  build: .
+  image: taquilla/frr:lab
+  cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+  sysctls:
+    net.ipv4.ip_forward: 1
+    net.ipv4.conf.all.rp_filter: 0
+
+services:
+  r1:
+    <<: *router
+    hostname: r1
+    volumes: [./r1/frr.conf:/etc/frr/frr.conf:ro]
+    networks:
+      oficina: { ipv4_address: 192.168.50.2 }
+      interna: { ipv4_address: 192.168.59.2 }
+      enlace1: { ipv4_address: 172.31.13.2 }
+
+  r2:
+    <<: *router
+    hostname: r2
+    volumes: [./r2/frr.conf:/etc/frr/frr.conf:ro]
+    networks:
+      oficina: { ipv4_address: 192.168.50.3 }
+      interna: { ipv4_address: 192.168.59.3 }
+      enlace2: { ipv4_address: 172.31.23.2 }
+
+  r3:
+    <<: *router
+    hostname: r3
+    volumes: [./r3/frr.conf:/etc/frr/frr.conf:ro]
+    networks:
+      enlace1: { ipv4_address: 172.31.13.3 }
+      enlace2: { ipv4_address: 172.31.23.3 }
+      nube: { ipv4_address: 10.20.10.2 }
+
+  pc:
+    <<: *router
+    hostname: pc
+    command: ["/bin/bash", "-c", "ip route replace default via 192.168.50.2 && exec sleep infinity"]
+    networks:
+      oficina: { ipv4_address: 192.168.50.10 }
+
+  web:
+    <<: *router
+    hostname: web
+    command: ["/bin/bash", "-c", "ip route replace default via 10.20.10.2 && echo 'Web de TaquillaAlacant' > /tmp/index.html && exec busybox httpd -f -p 80 -h /tmp"]
+    networks:
+      nube: { ipv4_address: 10.20.10.10 }
+
+# Docker se queda la .1 de cada red para el anfitrión: los routers usan .2 y siguientes.
+# «nat-unprotected» hace falta desde Docker 28: sin ella, Docker descarta los paquetes
+# que un contenedor reenvía hacia otra red (justo lo que hace un router).
+# Si tu red de casa o del instituto ya es 192.168.50.0/24, cambia ese rango aquí y en los frr.conf.
+x-red: &red
+  com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+networks:
+  oficina: { driver_opts: *red, ipam: { config: [{ subnet: 192.168.50.0/24 }] } }
+  interna: { driver_opts: *red, ipam: { config: [{ subnet: 192.168.59.0/29 }] } }
+  enlace1: { driver_opts: *red, ipam: { config: [{ subnet: 172.31.13.0/29 }] } }
+  enlace2: { driver_opts: *red, ipam: { config: [{ subnet: 172.31.23.0/29 }] } }
+  nube:    { driver_opts: *red, ipam: { config: [{ subnet: 10.20.10.0/24 }] } }

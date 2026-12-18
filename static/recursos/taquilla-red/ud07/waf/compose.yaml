@@ -1,0 +1,30 @@
+# UD07 · Práctica 7.2 (variante libre): WAF con ModSecurity y el conjunto de reglas OWASP CRS
+# delante de la web de TaquillaAlacant. Se lanza en red-lab o en una instancia con Docker.
+#   docker compose up -d     → WAF en http://localhost:8080
+name: waf-taquilla
+
+services:
+  web:
+    image: nginx:1.29-alpine
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+
+  waf:
+    image: owasp/modsecurity-crs:nginx-alpine
+    depends_on: [web]
+    ports:
+      - "8080:8080"
+    environment:
+      BACKEND: http://web:80
+      PORT: "8080"
+      # 1 = pocas falsas alarmas · 4 = máxima protección (y muchos falsos positivos)
+      PARANOIA: "1"
+      BLOCKING_PARANOIA: "1"
+      # Umbral de puntuación de anomalías para bloquear (por defecto 5)
+      ANOMALY_INBOUND: "5"
+      ANOMALY_OUTBOUND: "4"
+      # On = bloquea · DetectionOnly = solo registra (para empezar en producción)
+      MODSEC_RULE_ENGINE: "On"
+      MODSEC_AUDIT_LOG_FORMAT: JSON
+      MODSEC_AUDIT_LOG_TYPE: Serial
+      MODSEC_AUDIT_LOG: /dev/stdout

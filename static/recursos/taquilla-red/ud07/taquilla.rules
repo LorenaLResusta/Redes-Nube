@@ -1,0 +1,12 @@
+# UD07 · Práctica 7.3: reglas propias de Suricata para TaquillaAlacant
+# Copiar en /var/lib/suricata/rules/taquilla.rules y añadirlo a «rule-files» en suricata.yaml.
+# sid 9000000-9099999: rango para reglas locales.
+
+# Alguien intenta entrar en el panel de administración desde Internet
+alert http any any -> $HOME_NET any (msg:"TAQUILLA acceso a /admin desde fuera"; flow:to_server,established; http.uri; content:"/admin"; startswith; classtype:policy-violation; sid:9000001; rev:1;)
+
+# Herramientas de escaneo conocidas: se descartan (solo en modo IPS)
+drop http any any -> $HOME_NET any (msg:"TAQUILLA escaner sqlmap"; flow:to_server,established; http.user_agent; content:"sqlmap"; nocase; classtype:web-application-attack; sid:9000002; rev:1;)
+
+# Reventa automatizada: más de 20 peticiones a /entradas/ en 10 segundos desde la misma IP
+alert http any any -> $HOME_NET any (msg:"TAQUILLA posible bot de reventa"; flow:to_server,established; http.uri; content:"/entradas/"; startswith; threshold:type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:9000003; rev:1;)

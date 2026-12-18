@@ -1,0 +1,78 @@
+# Sitio Hugo de los apuntes de Administración de redes en la nube (5163)
+# En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
+baseURL = "https://lorenalresusta.github.io/Redes-Nube/"
+locale = "es-es"
+title = "Redes en la nube"
+theme = "hugo-book"
+copyright = "Apuntes de Administración de redes en la nube (5163) · Curso 2026/27"
+
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+
+  # Módulos del curso de especialización (RD 145/2026), para el shortcode relacion
+  [params.modulos]
+    [params.modulos.bbdd-nube]
+      nombre = "Bases de datos y almacenamiento en la nube (5162)"
+      url = "https://lorenalresusta.github.io/BBDD-Nube/"
+    [params.modulos.redes]
+      nombre = "Redes en la nube (5163)"
+      url = "https://lorenalresusta.github.io/Redes-Nube/"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[menu]
+  [[menu.after]]
+    name = "RD 145/2026 (BOE)"
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-2026-4673"
+    weight = 10
+  [[menu.after]]
+    name = "Guía de Amazon VPC"
+    url = "https://docs.aws.amazon.com/es_es/vpc/latest/userguide/"
+    weight = 20
+  [[menu.after]]
+    name = "OpenTofu"
+    url = "https://opentofu.org/docs/"
+    weight = 30
+  [[menu.after]]
+    name = "Calculadora de precios de AWS"
+    url = "https://calculator.aws/"
+    weight = 40
+
+# Versiones en texto plano para leer sin HTML: llms.txt (mapa del sitio) e index.txt en cada página
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.texto]
+  mediaType = "text/plain"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms", "texto"]
+  section = ["html", "rss", "texto"]
+  page = ["html", "texto"]

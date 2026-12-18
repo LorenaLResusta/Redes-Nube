@@ -1,0 +1,245 @@
+<style>
+/* Red de FP · con color. Niveles: fundamentos (verde), aplicación (azul), especialización (violeta). */
+.fpr-box,.fpr-pn{--fp1:#16a34a;--fp2:#2563eb;--fp3:#9333ea;--fpi:#111;--fpf:#fff;--fpl:#dcdcdc;--fps:#f4f4f4;font-size:.875rem;line-height:1.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.fpr-box,.fpr-pn){--fp1:#4ade80;--fp2:#60a5fa;--fp3:#c084fc;--fpi:#f2f2f2;--fpf:#111;--fpl:#333;--fps:#1c1c1c}}
+:root[data-theme=dark] :is(.fpr-box,.fpr-pn),html[data-r-theme-variant*="dark"]:root :is(.fpr-box,.fpr-pn){--fp1:#4ade80;--fp2:#60a5fa;--fp3:#c084fc;--fpi:#f2f2f2;--fpf:#111;--fpl:#333;--fps:#1c1c1c}
+html[data-r-theme-variant*="light"]:root :is(.fpr-box,.fpr-pn){--fp1:#16a34a;--fp2:#2563eb;--fp3:#9333ea;--fpi:#111;--fpf:#fff;--fpl:#dcdcdc;--fps:#f4f4f4}
+.fpr-box a,.fpr-pn a{text-decoration:none;color:inherit}
+.fpr-box a:focus-visible,.fpr-pn a:focus-visible,.fpr-box summary:focus-visible,.fpr-q:focus-visible{outline:2px solid var(--fpi);outline-offset:2px}
+.fpr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Barra superior común: ciclos, conceptos, mapa y buscador. La barra lateral queda para la asignatura. */
+.fpr-top{position:sticky;top:0;z-index:40;background:var(--fpf);color:var(--fpi);border-bottom:1px solid var(--fpl);font-size:.875rem}
+.fpr-top-1{display:flex;align-items:center;gap:.25rem 1rem;padding:0 1rem;min-height:3rem;border-bottom:1px solid var(--fpl)}
+.fpr-marca{flex:none;font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;margin-right:.5rem}
+.fpr-mv,.fpr-mv-b{display:none}
+.fpr-top-nav{display:flex;align-items:stretch;gap:0;flex:1;min-width:0;align-self:stretch}
+.fpr-dd{position:relative;display:flex}
+.fpr-dd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4rem;padding:0 .7rem;font-weight:700;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.fpr-dd>summary::-webkit-details-marker{display:none}
+.fpr-dd>summary::after{content:"";width:.35rem;height:.35rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
+.fpr-dd[open]>summary::after{transform:translateY(.08rem) rotate(-135deg)}
+.fpr-dd>summary:hover,.fpr-dd[open]>summary,.fpr-top-a:hover{background:var(--fps)}
+.fpr-dd>summary.fpr-on{border-bottom-color:var(--fpi)}
+.fpr-dd-p{position:absolute;left:0;top:100%;z-index:45;width:min(26rem,calc(100vw - 2rem));max-height:calc(100vh - 7rem);overflow:auto;background:var(--fpf);border:1.5px solid var(--fpi);padding:.75rem 1rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.fpr-dd-t{display:block;font-weight:700;margin:0 0 .3rem}
+a.fpr-dd-t:hover{text-decoration:underline!important}
+.fpr-top ul{list-style:none;margin:0;padding:0}
+.fpr-top li a{display:flex;align-items:center;gap:.5rem;padding:.35rem .45rem;margin:0 -.45rem;border-radius:3px;line-height:1.3}
+.fpr-top li a:hover{background:var(--fps)}
+.fpr-top li a span{flex:1}
+.fpr-top li a i{width:.55rem;height:.55rem;border-radius:50%;border:2px solid var(--c);flex:none}
+.fpr-top li a[aria-current]{font-weight:700;box-shadow:inset 2px 0 0 var(--fpi)}
+.fpr-top li a[aria-current] i{background:var(--c)}
+.fpr-top li small{flex:none;font-size:.72rem;color:var(--fp1);white-space:nowrap}
+.fpr-top-a{flex:none;display:flex;align-items:center;padding:0 .7rem;font-weight:700;white-space:nowrap}
+.fpr-busca{margin:0 0 0 auto;display:flex;align-items:center}
+.fpr-busca .fpr-q{width:15rem;margin:0}
+.fpr-n{font-weight:400;letter-spacing:0;border:1px solid var(--fpl);border-radius:999px;padding:0 .4rem;font-size:.7rem}
+.fpr-niv{display:flex;align-items:center;gap:.45rem;margin:.55rem 0 .15rem;font-size:.7rem;font-weight:600;color:var(--fp1)}
+.fpr-niv::after{content:"";flex:1;height:1px;background:var(--fpl)}
+.fpr-q{width:100%;box-sizing:border-box;font:inherit;padding:.35rem .5rem;margin:.2rem 0 .4rem;border:1px solid var(--fpl);border-radius:3px;background:transparent;color:inherit}
+.fpr-lista{max-height:22rem;overflow-y:auto}
+.fpr-nada{margin:.3rem .4rem;color:var(--fp1)}
+.fpr-top-1{position:relative}
+.fpr-dd-e{position:static}
+.fpr-dd-e .fpr-dd-p{left:1rem;right:1rem;width:auto;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.6rem 1.75rem;padding:1rem 1.25rem 1.1rem}
+.fpr-curso .fpr-dd-t{font-size:.84rem;line-height:1.3;padding-bottom:.3rem;margin-bottom:.25rem;border-bottom:1px solid var(--fpl)}
+.fpr-curso .fpr-dd-t span{color:var(--fp1);font-weight:400}
+.fpr-top .fpr-sin{display:flex;align-items:center;gap:.5rem;padding:.35rem .45rem;margin:0 -.45rem;line-height:1.3;color:var(--fp1)}
+.fpr-top .fpr-sin span{flex:1}
+.fpr-top .fpr-sin i{width:.55rem;height:.55rem;border-radius:50%;border:1.5px dashed var(--fpl);flex:none}
+.fpr-top .fpr-sin small{flex:none;font-size:.72rem;white-space:nowrap}
+.fpr-top .fpr-ciclo{margin:0;padding:0 1rem;border:0}
+.fpr-top .fpr-ci{border-bottom:0;padding:.3rem 0}
+.fpr-top .fpr-ci+.fpr-ci{border-top:1px solid var(--fpl)}
+/* Los paneles fijos del tema (menú de la asignatura y «En esta página») empiezan bajo la barra */
+.book-menu .book-menu-content,.book-toc .book-toc-content{top:var(--fpr-h,0px)}
+@media (max-width:72rem){.fpr-busca .fpr-q{width:11rem}}
+.fpr-top-rl{position:relative;z-index:200}
+@media (min-width:56.01rem){.fpr-top-rl .fpr-busca .fpr-q{width:10rem}}
+@media (min-width:56.01rem) and (max-width:85rem){.fpr-top-rl .fpr-top-a{display:none}}
+@media (max-width:62rem){.fpr-top-a{display:none}}
+@media (max-width:56rem){
+.fpr-top{position:static}
+.fpr-top-1{flex-wrap:wrap;padding:.4rem 1rem}
+.fpr-mv-b{display:inline-flex;align-items:center;margin-left:auto;border:1px solid var(--fpi);border-radius:3px;padding:.25rem .6rem;font-weight:700;cursor:pointer}
+.fpr-mv-b::after{content:"+";margin-left:.45rem;font-weight:400}
+.fpr-mv:checked+.fpr-mv-b::after{content:"−"}
+.fpr-mv:focus-visible+.fpr-mv-b{outline:2px solid var(--fpi);outline-offset:2px}
+.fpr-mv{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.fpr-top-nav{display:none;flex:1 1 100%;flex-direction:column;padding:.3rem 0 .6rem}
+.fpr-mv:checked~.fpr-top-nav{display:flex}
+.fpr-dd{display:block;border-top:1px solid var(--fpl)}
+.fpr-dd>summary{padding:.6rem 0;justify-content:space-between;border-bottom:0;margin:0}
+.fpr-dd>summary.fpr-on{box-shadow:inset 3px 0 0 var(--fpi);padding-left:.6rem}
+.fpr-dd-p{position:static;width:auto;max-height:none;border:0;box-shadow:none;padding:0 0 .6rem}
+.fpr-dd-e .fpr-dd-p{display:block;padding:0 0 .6rem}.fpr-curso{margin:0 0 .7rem}
+.fpr-top-a{flex:none;display:flex;padding:.6rem 0;border-top:1px solid var(--fpl)}
+.fpr-busca{margin:.4rem 0 0}.fpr-busca .fpr-q{width:100%}
+.fpr-top .fpr-ci{flex-wrap:wrap}
+.fpr-top .fpr-ciclo .fpr-ci-pasos{flex:1 1 100%;flex-wrap:wrap}
+.fpr-top .fpr-ciclo .fpr-ci-pn{margin-left:0}
+}
+/* Bloque «Conecta con otras asignaturas» */
+.fpr{margin:3rem 0 1rem;padding-top:1.25rem;border-top:2px solid var(--fpi);font-size:1rem}
+.fpr>h2{margin:0 0 .25rem}
+.fpr>p{margin:0 0 1rem}
+.fpr details{border:1px solid var(--fpl);border-radius:3px;margin:0 0 .5rem;overflow:hidden}
+.fpr details[open]{border-color:var(--fpi)}
+.fpr summary{cursor:pointer;padding:.7rem .9rem;font-weight:700;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;list-style:none}
+.fpr summary:hover{background:var(--fps)}
+.fpr summary::-webkit-details-marker{display:none}
+.fpr summary::before{content:"+";width:.8rem;font-weight:400}
+.fpr details[open] summary::before{content:"−"}
+.fpr summary span{margin-left:auto;display:flex;gap:4px}
+.fpr summary span i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.fpr details>p{margin:0;padding:0 .9rem .4rem}
+.fpr-ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0;margin:0;padding:.3rem .9rem 1rem;list-style:none}
+.fpr-ruta>li{position:relative;padding:1.4rem .8rem 0 0}
+.fpr-ruta>li::before{content:"";position:absolute;left:0;right:0;top:.5rem;height:2px;background:var(--c)}
+.fpr-ruta>li::after{content:"";position:absolute;left:0;top:.15rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--fpf);border:2px solid var(--c)}
+.fpr-ruta b{display:block;color:var(--c);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.fpr-ruta b small{font-weight:400;color:inherit;text-transform:none;letter-spacing:0}
+.fpr-ruta ul{list-style:none;margin:.25rem 0 0;padding:0}
+.fpr-ruta ul li{margin:0 0 .35rem;font-size:.9rem}
+.fpr-ruta ul a{text-decoration:underline;text-decoration-color:var(--fpl);text-underline-offset:.2em}
+.fpr-ruta ul a:hover{text-decoration-color:currentColor}
+.fpr-ruta ul a strong{display:block;text-decoration:none}
+.fpr-ruta .fpr-aqui{font-style:italic}
+.fpr-ruta .fpr-aqui a{font-style:normal}
+.fpr-pie{margin:.5rem 0 0;font-size:.9rem;font-weight:600}
+.fpr details>p.fpr-sub{padding:.5rem .9rem 0;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fp1)}
+.fpr details>p.fpr-en{margin:0 .9rem .5rem;padding:.5rem .7rem;background:var(--fps);border-left:3px solid var(--fpi)}
+.fpr-en a{text-decoration:underline;text-underline-offset:.2em}
+/* «Entre asignaturas» al principio de cada apartado */
+.fpr-entre{border:1px solid var(--fpi);border-radius:3px;margin:0 0 2rem;font-size:.9rem}
+.fpr-entre>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.fpr-entre>summary::-webkit-details-marker{display:none}
+.fpr-entre>summary::after{content:"+";margin-left:auto;font-size:1rem;font-weight:400;line-height:1}
+.fpr-entre[open]>summary::after{content:"−"}
+.fpr-entre>p{margin:0;padding:0 .9rem .5rem;color:var(--fp1)}
+.fpr-entre ul{list-style:none;margin:0;padding:0}
+.fpr-entre li{display:grid;grid-template-columns:minmax(9rem,1fr) 2.2fr;gap:.4rem 1rem;align-items:center;padding:.55rem .9rem;border-top:1px solid var(--fpl)}
+.fpr-entre li>b{font-weight:700}
+.fpr-pasos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.fpr-pasos a{text-align:left;align-items:flex-start;display:flex;flex-direction:column;gap:.1rem;padding:.35rem .6rem;border:1px solid var(--fpl);border-radius:3px;line-height:1.3}
+.fpr-pasos a:hover{border-color:var(--fpi);background:var(--fps)}
+.fpr-pasos small{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:600}
+.fpr-pasos .fpr-despues{grid-column:2;text-align:right;align-items:flex-end}
+@media (max-width:48rem){.fpr-entre li{grid-template-columns:1fr}.fpr-pasos{grid-template-columns:1fr}.fpr-pasos .fpr-despues{grid-column:1;text-align:left;align-items:flex-start}}
+/* Anterior / Siguiente */
+.fpr-pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2.5rem 0 1rem;font-size:1rem}
+.fpr-pn a{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;border:1px solid var(--fpl);border-radius:3px;transition:border-color .15s,background .15s}
+.fpr-pn a:hover{border-color:var(--fpi);background:var(--fps)}
+.fpr-pn small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fp1)}
+.fpr-pn span{font-weight:600;line-height:1.3}
+.fpr-pn .fpr-pn-a{align-items:flex-start;text-align:left}
+.fpr-pn .fpr-pn-s{text-align:right;grid-column:2;align-items:flex-end}
+@media (max-width:40rem){.fpr-pn{grid-template-columns:1fr}.fpr-pn .fpr-pn-s{grid-column:1;align-items:flex-start;text-align:left}}
+/* Barra del ciclo, arriba de cada página */
+.fpr-ciclo{margin:0 0 1.25rem;font-size:.8rem}
+.fpr-ci{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px solid var(--fpl)}
+.fpr-ciclo .fpr-ci .fpr-ci-sig{display:inline-block;flex:none;width:auto;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--fpi);border-radius:3px;padding:.1rem .45rem}
+.fpr-ciclo .fpr-ci-pasos{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .1rem;list-style:none;margin:0;padding:0;flex:1 1 22rem;min-width:0}
+.fpr-ci-pasos li{display:flex;align-items:center}
+.fpr-ci-pasos li+li::before{content:"›";color:var(--fp1);margin:0 .2rem}
+.fpr-ciclo .fpr-ci-pasos a{display:inline-flex;white-space:nowrap;align-items:center;gap:.3rem;padding:.1rem .3rem;border-radius:3px}
+.fpr-ci-pasos a:hover{background:var(--fps)}
+.fpr-ci-pasos a i{width:.5rem;height:.5rem;border-radius:50%;border:2px solid var(--c)}
+.fpr-ci-pasos a[aria-current]{font-weight:700;background:var(--fps);box-shadow:inset 0 -2px 0 var(--fpi)}
+.fpr-ci-pasos a[aria-current] i{background:var(--c)}
+.fpr-ci-fuera a{color:var(--fp1)}
+.fpr-ci-sep{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fp1)}
+.fpr-ci-sep+li::before{display:none}
+.fpr-ciclo .fpr-ci-pn{display:flex;flex:none;gap:.4rem;margin-left:auto}
+.fpr-ciclo .fpr-ci-pn a{display:inline-block;border:1px solid var(--fpl);border-radius:3px;padding:.15rem .5rem;white-space:nowrap;font-weight:600}
+.fpr-ci-pn a:hover{border-color:var(--fpi);background:var(--fps)}
+/* Recorrido de un concepto: posición y paso anterior / siguiente */
+.fpr-rec{margin:.2rem .9rem .6rem;padding:.6rem .7rem;background:var(--fps);border-radius:3px}
+.fpr-rec-t{margin:0 0 .35rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fp1)}
+.fpr-rec-barra{display:flex;gap:3px;list-style:none;margin:0 0 .6rem;padding:0}
+.fpr-rec-barra li{flex:1;height:6px;border-radius:3px;background:var(--c);opacity:.35}
+.fpr-rec-barra li.prac{background:repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 5px)}
+.fpr-rec-barra li.aqui{opacity:1;height:10px;margin-top:-2px;outline:2px solid var(--fpi);outline-offset:1px}
+.fpr-rec-pn{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.fpr-rec-pn a{display:flex;flex-direction:column;gap:.1rem;padding:.4rem .6rem;border:1px solid var(--fpl);border-radius:3px;background:var(--fpf);line-height:1.3;font-size:.88rem}
+.fpr-rec-pn a:hover{border-color:var(--fpi)}
+.fpr-rec-pn small{font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);font-weight:700}
+.fpr-rec-pn .fpr-rec-s{grid-column:2;text-align:right;align-items:flex-end}
+.fpr-rec-fin{align-self:center;color:var(--fp1);font-size:.8rem}
+/* Conceptos relacionados: ver o practicar */
+.fpr-rel{list-style:none;margin:0;padding:.2rem .9rem .9rem}
+.fpr-rel li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .8rem;padding:.35rem 0;border-top:1px solid var(--fpl)}
+.fpr-rel b{font-weight:600}
+.fpr-rel span{display:flex;gap:.35rem;flex-wrap:wrap}
+.fpr-rel a{display:inline-flex;align-items:baseline;gap:.3rem;border:1px solid var(--fpl);border-radius:999px;padding:.1rem .6rem;font-size:.82rem;font-weight:600}
+.fpr-rel a:hover{border-color:var(--fpi);background:var(--fps)}
+.fpr-rel a small{font-weight:400;color:var(--fp1);font-size:.72rem}
+@media (max-width:40rem){.fpr-rec-pn{grid-template-columns:1fr}.fpr-rec-pn .fpr-rec-s{grid-column:1;text-align:left;align-items:flex-start}.fpr-ci-pn{margin-left:0}}
+/* Toques de color comunes: tarjetas redondeadas y el color de la asignatura (--fp-a, de fp/tema.html) */
+.fpr-pn a,.fpr details,.fpr-entre,.fpr-pasos a,.fpr-rec,.fpr-rec-pn a{border-radius:10px}
+.fpr-pn a:hover,.fpr-pasos a:hover,.fpr-rec-pn a:hover,.fpr-rel a:hover,.fpr-ci-pn a:hover{border-color:var(--fp-a,var(--fpi));background:var(--fp-soft,var(--fps))}
+.fpr-pn span{color:var(--fp-a,inherit)}
+.fpr{border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--fp1),var(--fp2),var(--fp3)) 1}
+.fpr details[open]{border-color:var(--fp-a,var(--fpi))}
+/* «¿Sabías que…?» y «Caso real» (fp/curiosidades.html): iguales en todas las webs */
+.fpc{--fpc:#d97706;--fpc-bg:#fffbeb;--fpc-t:#92400e;position:relative;margin:1.75rem 0;padding:1rem 1.15rem 1rem 1.15rem;border:1px solid color-mix(in srgb,var(--fpc) 35%,transparent);border-left:6px solid var(--fpc);border-radius:12px;background:var(--fpc-bg);font-size:.95rem;line-height:1.55}
+.fpc-caso{--fpc:#4f46e5;--fpc-bg:#eef2ff;--fpc-t:#3730a3}
+.fpc-et{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .35rem;padding:.12rem .6rem;border-radius:999px;background:var(--fpc);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.fpc-et span{font-size:.95rem;letter-spacing:0}
+.fpc h4,.markdown .fpc h4{margin:.1rem 0 .35rem;font-size:1.05rem;color:var(--fpc-t)}
+.fpc p,.markdown .fpc p{margin:0}
+.fpc-f,.markdown .fpc-f{margin-top:.5rem!important;font-size:.78rem;opacity:.85}
+.fpc-f a,.markdown .fpc-f a{color:var(--fpc-t);text-decoration:underline;text-underline-offset:.2em}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fpc{--fpc:#fbbf24;--fpc-bg:#2a210d;--fpc-t:#fcd34d}:root:not([data-theme=light]) .fpc-caso{--fpc:#818cf8;--fpc-bg:#1b1d3a;--fpc-t:#c7d2fe}:root:not([data-theme=light]) .fpc-et{color:#111}}
+:root[data-theme=dark] .fpc,html[data-r-theme-variant*="dark"]:root .fpc{--fpc:#fbbf24;--fpc-bg:#2a210d;--fpc-t:#fcd34d}
+:root[data-theme=dark] .fpc-caso,html[data-r-theme-variant*="dark"]:root .fpc-caso{--fpc:#818cf8;--fpc-bg:#1b1d3a;--fpc-t:#c7d2fe}
+:root[data-theme=dark] .fpc-et,html[data-r-theme-variant*="dark"]:root .fpc-et{color:#111}
+html[data-r-theme-variant*="light"]:root .fpc{--fpc:#d97706;--fpc-bg:#fffbeb;--fpc-t:#92400e}
+html[data-r-theme-variant*="light"]:root .fpc-caso{--fpc:#4f46e5;--fpc-bg:#eef2ff;--fpc-t:#3730a3}
+html[data-r-theme-variant*="light"]:root .fpc-et{color:#fff}
+/* ===== Ayudas de lectura (assets/fp/lectura.js): insignias de RA, tabla RA/unidades, tarjetas, índice ===== */
+:root{--ra-1:light-dark(#2563eb,#60a5fa);--ra-2:light-dark(#16a34a,#4ade80);--ra-3:light-dark(#ea580c,#fb923c);--ra-4:light-dark(#9333ea,#c084fc);--ra-5:light-dark(#db2777,#f472b6);
+  --ra-6:light-dark(#0891b2,#22d3ee);--ra-7:light-dark(#a16207,#facc15);--ra-8:light-dark(#4f46e5,#818cf8);--ra-9:light-dark(#dc2626,#f87171);--ra-10:light-dark(#0d9488,#2dd4bf)}
+.fp-ra{display:inline-block;padding:.05rem .5rem;border-radius:999px;border:1.5px solid var(--ra);background:var(--ra);color:light-dark(#fff,#111318);font-size:.72rem;font-weight:800;letter-spacing:.03em;line-height:1.5;white-space:nowrap}
+.fp-ra-s{background:color-mix(in srgb,var(--ra) 10%,transparent);color:var(--ra)}
+.fp-ras{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+/* Tarjetas de unidad: borde del color del RA principal, horas en píldora y sombra al pasar */
+.markdown .fp-card,.markdown .bd-card,.markdown .sad-card{transition:box-shadow .15s,transform .15s,border-color .15s}
+.markdown .fp-card{border-left:5px solid var(--ra)!important}
+.markdown :is(.bd-card,.sad-card):hover{box-shadow:0 6px 18px -8px color-mix(in srgb,var(--ra,var(--fp-a)) 55%,transparent);transform:translateY(-2px);border-color:var(--ra,var(--fp-a))}
+.markdown .fp-horas{align-self:flex-end;padding:.05rem .55rem;border-radius:999px;background:var(--fp-soft);border:1px solid var(--fp-line);color:var(--fp-a);font-size:.72rem;font-weight:700}
+.markdown :is(.bd-card,.sad-card)>.fp-ras{margin-bottom:.1rem}
+/* Tabla «Relación entre unidades y RA»: celdas tintadas con el color de cada RA */
+.markdown table.fp-tra td.fp-p,.markdown table.fp-tra td.fp-s{color:transparent;position:relative}
+.markdown table.fp-tra td.fp-p{background:color-mix(in srgb,var(--ra) 26%,transparent)}
+.markdown table.fp-tra td.fp-s{background:color-mix(in srgb,var(--ra) 9%,transparent)}
+.markdown table.fp-tra td.fp-p::after,.markdown table.fp-tra td.fp-s::after{content:"";position:absolute;inset:0;margin:auto;width:.75rem;height:.75rem;border-radius:50%;border:2px solid var(--ra)}
+.markdown table.fp-tra td.fp-p::after{background:var(--ra)}
+.markdown table.fp-tra tbody tr:hover td{box-shadow:inset 0 1px 0 var(--fp-line),inset 0 -1px 0 var(--fp-line)}
+.fp-m{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-.08rem;border:2px solid var(--fp-a)}
+.fp-m-p{background:var(--fp-a)}.fp-m-s{background:color-mix(in srgb,var(--fp-a) 12%,transparent)}
+.markdown .fp-tra-lista{display:none;list-style:none;padding:0;margin:1rem 0}
+.markdown .fp-tra-lista li{display:flex;flex-direction:column;gap:.35rem;padding:.6rem .8rem;margin:0 0 .5rem;border:1px solid var(--fp-line);border-radius:10px}
+@media (max-width:40rem){.markdown table.fp-tra{display:none}.markdown .fp-tra-lista{display:block}}
+/* Tablas «Característica | Valor»: etiqueta con fondo tenue; en móvil se apilan */
+.markdown table.fp-kv td:first-child{width:28%;background:var(--fp-soft)}
+@media (max-width:40rem){.markdown table.fp-kv,.markdown table.fp-kv tbody,.markdown table.fp-kv tr,.markdown table.fp-kv td{display:block;width:auto}
+  .markdown table.fp-kv thead{display:none}.markdown table.fp-kv tr{border:1px solid var(--fp-line);border-radius:10px;margin:0 0 .5rem;overflow:hidden}
+  .markdown table.fp-kv td{border:0}.markdown table.fp-kv td:first-child{width:auto;padding-bottom:.2rem}}
+/* Índice lateral: la sección que estás leyendo */
+.book-toc #TableOfContents a{border-left:2px solid transparent;padding-left:.5rem;margin-left:-.5rem;transition:color .15s,border-color .15s}
+.book-toc #TableOfContents a.fp-on{color:var(--fp-a);border-left-color:var(--fp-a);font-weight:700}
+/* Red de FP: código de cada asignatura en píldora con su color */
+.fpr-ruta ul a strong.fpr-pill{display:inline-block;margin:0 0 .15rem;padding:0 .45rem;border-radius:999px;background:color-mix(in srgb,var(--s,var(--fp-a)) 14%,transparent);border:1px solid color-mix(in srgb,var(--s,var(--fp-a)) 45%,transparent);color:var(--s,var(--fp-a));font-size:.72rem;letter-spacing:.02em}
+.fpr-ruta ul a:has(strong.fpr-pill){display:inline-flex;flex-direction:column;align-items:flex-start}
+/* Portada: toda la red plegada en un bloque con el número de conceptos */
+.fpr details.fpr-todo{border:1px solid var(--fp-line,var(--fpl));background:var(--fp-soft,var(--fps))}
+.fpr details.fpr-todo>summary{font-weight:600}
+.fpr details.fpr-todo>summary::before{content:"▸";transition:transform .15s}
+.fpr details.fpr-todo[open]>summary::before{content:"▸";transform:rotate(90deg)}
+.fpr summary span.fpr-todo-n{margin-left:0;display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;padding:0 .4rem;border-radius:999px;background:var(--fp-a);color:light-dark(#fff,#111318);font-weight:800}
+.fpr-todo-c{padding:.2rem .6rem .6rem;background:var(--body-background,#fff)}
+.fpr-todo-c details{background:var(--body-background,#fff)}
+.fpr-todo-c details:not([open])>summary::before{content:"+"}
+</style>

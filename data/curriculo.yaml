@@ -1,0 +1,43 @@
+# Resultados de Aprendizaje (RA) y Criterios de Evaluación (CE)
+# Módulo 5163 · Administración de redes en la nube (70 h · 8 ECTS)
+# Curso de especialización de FP de grado superior en Recursos y servicios en la nube
+# Real Decreto 145/2026, de 25 de febrero (BOE-A-2026-4673)
+#
+# Redacción adaptada del anexo I del RD. Antes de usarla en la programación didáctica,
+# cotéjala con el texto oficial: https://www.boe.es/buscar/act.php?id=BOE-A-2026-4673
+# El shortcode {{< ra >}} muestra estos textos en todas las páginas.
+RA1:
+  titulo: "Despliega la infraestructura de red asociada a las aplicaciones, garantizando la privacidad, la ciberseguridad y la disponibilidad, para conectar los recursos de la nube con las instalaciones propias o con otras nubes."
+  ce:
+    a: "Se han configurado redes virtuales con sus rangos IP por zonas o regiones, incluyendo el direccionamiento privado y público, las puertas de enlace, los cortafuegos o grupos de seguridad y la delegación de subredes."
+    b: "Se han creado reglas de cortafuegos o grupos de seguridad de acuerdo con las conexiones que deben permitirse."
+    c: "Se ha configurado la resolución de nombres DNS, privada o pública, enlazada a las redes virtuales, con sus parámetros clave-valor."
+    d: "Se han creado accesos privados (proxies, túneles VPN, puntos de enlace privados o emparejamientos), con cifrado, autenticación, autorización y supervisión."
+    e: "Se han creado recursos de inspección en la topología para registrar y analizar el tráfico."
+    f: "Se han establecido el enrutamiento y la conexión entre los sistemas locales y los servicios de red de área extensa."
+RA2:
+  titulo: "Configura recursos de red con balanceo de carga y escalado horizontal y vertical, desde orígenes internos o externos y con criterios de ciberseguridad, dirigiendo el tráfico hacia los recursos de la nube."
+  ce:
+    a: "Se han configurado balanceadores de carga con sus reglas y parámetros para dirigir el tráfico a aplicaciones internas o externas, permitiendo escalar el cómputo."
+    b: "Se han creado recursos DNS con varias zonas y subzonas y con registros internos o externos."
+    c: "Se ha configurado la caché perimetral distribuida (punto de enlace, host de origen, cabeceras y protocolo)."
+    d: "Se ha establecido la traducción de direcciones públicas para que varios recursos compartan pocas direcciones IP públicas."
+    e: "Se ha asignado direccionamiento público y privado a cada recurso, reservando direcciones IP estáticas internas y externas."
+    f: "Se han habilitado servicios de control perimetral (cortafuegos, enrutamiento y puertas de enlace), configurando la conectividad, la protección, la autorización y la auditoría."
+RA3:
+  titulo: "Administra redes privadas físicas y virtuales, con herramientas del proveedor y de fabricantes de equipos de conectividad, en un entorno híbrido con conexiones privadas, directas y de alta capacidad."
+  ce:
+    a: "Se han configurado redes virtuales mediante emparejamiento (peering) o redes compartidas para la conexión interna entre recursos de la nube."
+    b: "Se han establecido conexiones privadas mediante VPN entre redes locales y redes virtuales, o entre redes virtuales de distintos proveedores, con la calidad, la ciberseguridad y el coste adecuados."
+    c: "Se han establecido conexiones directas y privadas entre las redes locales y el proveedor, configurando el enrutamiento de los equipos físicos."
+    d: "Se han establecido conexiones directas y de emparejamiento público mediante conectividad física, garantizando la calidad de servicio, la latencia y el coste."
+    e: "Se han definido rutas dinámicas en los equipos de enrutamiento físicos o virtuales para detectar los cambios en la topología."
+    f: "Se han configurado VPN de sitio a sitio o de punto a sitio, con autenticación, cifrado y configuración de los clientes."
+RA4:
+  titulo: "Configura la seguridad digital de los recursos, monitorizando sus conexiones para registrar los accesos e identificar los riesgos."
+  ce:
+    a: "Se han configurado políticas de seguridad sobre los recursos de la nube, con reglas que identifican los accesos según su origen y su destino."
+    b: "Se han configurado cortafuegos para los servicios de la nube, con sus reglas, sus políticas y la integración de soluciones de terceros."
+    c: "Se han activado herramientas de protección de aplicaciones web (WAF o IPS) frente a amenazas de la capa 7."
+    d: "Se han configurado la autorización, la autenticación y la auditoría mediante automatización (plantillas declarativas, línea de órdenes, API o lenguajes de programación)."
+    e: "Se han monitorizado los recursos de red y su conectividad, con alertas sobre el estado de salud, las conexiones, los registros y el análisis del tráfico."

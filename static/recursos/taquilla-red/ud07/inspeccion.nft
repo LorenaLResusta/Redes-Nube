@@ -1,0 +1,53 @@
+#!/usr/sbin/nft -f
+# UD07 · Práctica 7.1: cortafuegos de inspección para el tráfico de entrada de la VPC.
+# Instancia «fw-a» en la subred de inspección, con la comprobación de origen/destino
+# desactivada. La puerta de enlace a Internet le entrega el tráfico de las subredes
+# públicas (enrutamiento de entrada) y las subredes públicas le devuelven las respuestas.
+# Instalar: sudo cp inspeccion.nft /etc/nftables.conf && sudo systemctl restart nftables
+
+flush ruleset
+
+define PUBLICAS = { 10.20.0.0/24, 10.20.1.0/24 }
+
+table inet inspeccion {
+
+  # Direcciones bloqueadas a mano o por un script (con caducidad)
+  set bloqueadas {
+    type ipv4_addr
+    flags timeout
+    timeout 1h
+  }
+
+  # Contador de conexiones nuevas por origen para frenar rafagas
+  set rafagas {
+    type ipv4_addr
+    flags dynamic, timeout
+    timeout 1m
+  }
+
+  chain entrada {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iif lo accept
+    icmp type echo-request limit rate 5/second accept
+  }
+
+  chain reenvio {
+    type filter hook forward priority 0; policy drop;
+
+    ct state invalid counter drop
+    ip saddr @bloqueadas counter log prefix "fw-bloqueada " level info drop
+    ct state established,related counter accept
+
+    # De Internet a las subredes públicas: solo HTTP y HTTPS hacia el balanceador
+    ip daddr $PUBLICAS tcp dport { 80, 443 } ct state new \
+      add @rafagas { ip saddr limit rate over 30/second burst 60 packets } \
+      counter log prefix "fw-rafaga " level info drop
+    ip daddr $PUBLICAS tcp dport { 80, 443 } ct state new counter accept
+
+    # Salidas iniciadas desde las subredes públicas (NAT, actualizaciones)
+    ip saddr $PUBLICAS ct state new counter accept
+
+    counter log prefix "fw-descartado " level info drop
+  }
+}
