@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué registro apunta un nombre a una IPv4?"
+  o: ["A", "AAAA", "MX", "TXT"]
+  e: "AAAA es para IPv6."
+  ref: "1-repaso-exprés-de-dns"
+- q: "¿Qué indica el TTL?"
+  o: ["Cuánto tiempo se guarda la respuesta en caché", "La velocidad", "El precio", "La distancia"]
+  e: "Bájalo antes de una migración."
+  ref: "1-repaso-exprés-de-dns"
+- q: "Desde Internet y desde la VPC el mismo nombre da IP distintas. ¿Qué es?"
+  o: ["Una zona pública y otra privada con el mismo nombre", "Un error", "Un ataque", "Un TTL alto"]
+  e: "Se llama horizonte dividido."
+  ref: "3-zonas-públicas-y-privadas"
+- q: "Quieres enviar el 10 % del tráfico a una versión nueva. ¿Qué política usas?"
+  o: ["Ponderada", "Por latencia", "Simple", "Geográfica"]
+  e: "Sube el porcentaje poco a poco si todo va bien."
+  ref: "6-políticas-de-enrutamiento-y-comprobaciones-de-estado"
+- q: "¿Qué necesita la política de conmutación por error?"
+  o: ["Una comprobación de estado", "Dos dominios", "Una VPN", "Un certificado nuevo"]
+  e: "Si falla la principal, se responde con la de reserva."
+  ref: "6-políticas-de-enrutamiento-y-comprobaciones-de-estado"
+- q: "La oficina debe resolver nombres privados de la nube. ¿Qué usas?"
+  o: ["Un punto de entrada de Route 53 Resolver", "Un fichero hosts en cada PC", "Un MX", "Una IP pública"]
+  e: "Para el sentido contrario se usa un punto de salida."
+  ref: "7-dns-híbrido"
+- q: "¿Qué delegas con un registro NS?"
+  o: ["Una subzona a otros servidores de nombres", "El correo", "Un certificado", "Un usuario"]
+  e: "Así otro equipo gestiona su parte."
+  ref: "4-subzonas-y-delegación"
+parejas:
+- ["CNAME", "Nombre que apunta a otro nombre"]
+- ["MX", "Servidor de correo"]
+- ["TXT", "Verificaciones y SPF"]
+- ["NS", "Servidores con autoridad"]
+- ["Alias", "Apunta a un recurso de la nube"]
+- ["PTR", "De IP a nombre"]
+caza:
+  titulo: "Zona DNS con tres errores"
+  lineas:
+  - ["taquilla.example.        300  A      203.0.113.10"]
+  - ["www.taquilla.example.    300  CNAME  taquilla.example."]
+  - ["taquilla.example.        300  CNAME  balanceador.example.", "La cima del dominio no admite CNAME. Se usa un alias."]
+  - ["correo.taquilla.example. 300  A      203.0.113.25"]
+  - ["taquilla.example.        300  MX     10 203.0.113.25", "MX apunta a un nombre, no a una IP: correo.taquilla.example."]
+  - ["api.taquilla.example.    300  A      203.0.113.11"]
+  - ["db.taquilla.example.     300  A      10.20.20.5", "Publica una IP interna. Los nombres internos van en la zona privada."]
+  - ["taquilla.example.        300  TXT    \"v=spf1 mx -all\""]

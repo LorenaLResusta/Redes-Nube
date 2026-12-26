@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Qué ventaja tiene el enrutamiento dinámico?"
+  o: ["Se adapta solo cuando cae un enlace", "No necesita routers", "Es más simple con dos redes", "No usa ancho de banda"]
+  e: "Con una sola red y un camino, basta el estático."
+  ref: "1-enrutamiento-estático-y-dinámico"
+- q: "¿Para qué se usa BGP con la nube?"
+  o: ["Para intercambiar rutas con el proveedor", "Para cifrar", "Para resolver nombres", "Para repartir IP a los PC"]
+  e: "Anuncia tus redes y aprende las de la nube."
+  ref: "1-enrutamiento-estático-y-dinámico"
+- q: "¿Por qué una VPN de AWS trae dos túneles?"
+  o: ["Para seguir conectado si uno falla o está en mantenimiento", "Para ir el doble de rápido siempre", "Uno para subir y otro para bajar", "Por error"]
+  e: "Hay que configurar los dos."
+  ref: "2-vpn-de-sitio-a-sitio-con-ipsec"
+- q: "¿Qué fase de IPsec negocia las claves?"
+  o: ["IKE", "ESP", "AH", "GRE"]
+  e: "ESP cifra después los datos."
+  ref: "2-vpn-de-sitio-a-sitio-con-ipsec"
+- q: "Una persona teletrabaja desde casa. ¿Qué VPN necesita?"
+  o: ["De punto a sitio", "De sitio a sitio", "Ninguna", "Direct Connect"]
+  e: "La de sitio a sitio une redes enteras."
+  ref: "3-vpn-de-punto-a-sitio"
+- q: "¿Cuándo compensa una conexión directa?"
+  o: ["Con mucho tráfico constante y necesidad de latencia estable", "Para un blog", "Por un mes", "Cuando hay prisa"]
+  e: "Tarda semanas en instalarse."
+  ref: "4-conexiones-directas-y-emparejamiento-público"
+- q: "El ping funciona, pero las descargas grandes se cuelgan por la VPN. ¿Qué sospechas?"
+  o: ["El tamaño de paquete: MTU o MSS", "El DNS", "La contraseña", "El certificado"]
+  e: "El túnel añade cabeceras y los paquetes grandes no caben."
+  ref: "2-vpn-de-sitio-a-sitio-con-ipsec"
+parejas:
+- ["OSPF", "Enrutamiento dentro de una organización"]
+- ["BGP", "Enrutamiento entre organizaciones"]
+- ["WireGuard", "VPN moderna y sencilla"]
+- ["ASN", "Número de un sistema autónomo"]
+- ["Split tunnel", "Solo lo interno va por la VPN"]
+- ["VIF", "Interfaz virtual de Direct Connect"]
+caza:
+  titulo: "Configuración de WireGuard con tres errores"
+  lineas:
+  - ["# servidor de la oficina"]
+  - ["[Interface]"]
+  - ["Address = 10.99.0.1/24"]
+  - ["ListenPort = 51820"]
+  - ["PrivateKey = <clave privada del servidor>"]
+  - [""]
+  - ["[Peer]  # portátil de Aina"]
+  - ["PublicKey = <clave privada de Aina>", "Aquí va la clave pública. La privada no sale nunca del portátil."]
+  - ["AllowedIPs = 10.99.0.0/24", "Se queda con toda la red. En el servidor, cada cliente lleva su IP: 10.99.0.2/32."]
+  - [""]
+  - ["[Peer]  # portátil de Marc"]
+  - ["PublicKey = <clave pública de Marc>"]
+  - ["AllowedIPs = 10.99.0.3/32"]
+  - ["# cortafuegos: abierto 51820/tcp", "WireGuard usa UDP."]

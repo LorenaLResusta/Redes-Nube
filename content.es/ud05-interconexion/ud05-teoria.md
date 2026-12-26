@@ -159,6 +159,9 @@ Durante años, investigadores de seguridad han encontrado buckets de S3 abiertos
 {{< recurso tipo="Docs" titulo="Transit Gateway" autor="AWS" url="https://docs.aws.amazon.com/es_es/vpc/latest/tgw/what-is-transit-gateway.html" desc="Adjuntos, tablas de rutas y escenarios de diseño." >}}
 {{< recurso tipo="Docs" titulo="Building a Scalable and Secure Multi-VPC Network" autor="AWS Whitepapers" url="https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html" desc="Guía de diseño con muchas VPC, en inglés." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-interconexion/ud05-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Amazon VPC Peering Guide*.

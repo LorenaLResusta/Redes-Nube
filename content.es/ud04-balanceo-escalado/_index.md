@@ -13,5 +13,6 @@ El día que salen a la venta las entradas de las Hogueras, la web de TaquillaAla
 |---|---|
 | [Teoría](/ud04-balanceo-escalado/ud04-teoria/) | Balanceo de capa 4 y 7, oyentes, reglas y grupos de destino, comprobaciones de estado, escalado horizontal y vertical, políticas de escalado, CDN: origen, comportamientos, caché y cabeceras (3 h) |
 | [Prácticas](/ud04-balanceo-escalado/ud04-practicas/) | Balanceador con reglas, autoescalado bajo carga, escalado vertical y balanceador de red con IP fija, CloudFront delante del balanceador y tarea del proyecto (8 h) |
+| [Juego](/ud04-balanceo-escalado/ud04-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 11 horas (3 h de teoría y 8 h de prácticas).

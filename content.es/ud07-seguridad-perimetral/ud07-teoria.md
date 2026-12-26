@@ -159,6 +159,9 @@ Los atacantes entraron en Equifax aprovechando una vulnerabilidad de Apache Stru
 {{< recurso tipo="Docs" titulo="Documentación de Suricata" autor="OISF" url="https://docs.suricata.io/en/latest/" desc="Modo IPS con NFQUEUE, reglas y suricata-update." >}}
 {{< recurso tipo="Docs" titulo="OWASP Top 10 (en español)" autor="OWASP" url="https://owasp.org/Top10/es/" desc="Los riesgos que el WAF intenta frenar." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-seguridad-perimetral/ud07-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Deployment models for AWS Network Firewall*.

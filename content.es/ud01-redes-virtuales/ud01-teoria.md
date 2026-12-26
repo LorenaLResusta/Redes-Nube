@@ -232,6 +232,9 @@ Una atacante robó datos de más de 100 millones de clientes del banco Capital O
 {{< recurso tipo="Interactivo" titulo="Calculadora de subredes" autor="subnet-calculator" url="https://www.davidc.net/sites/default/subnets/subnets.html" desc="Divide un rango visualmente y comprueba tu plan de direcciones." >}}
 {{< recurso tipo="Docs" titulo="Proveedor AWS de OpenTofu" autor="OpenTofu" url="https://search.opentofu.org/provider/hashicorp/aws/latest" desc="Referencia de todos los recursos de red." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-redes-virtuales/ud01-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Amazon VPC User Guide*: <https://docs.aws.amazon.com/vpc/latest/userguide/>

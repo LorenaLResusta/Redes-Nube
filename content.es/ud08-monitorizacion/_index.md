@@ -13,5 +13,6 @@ Una red que nadie mira acaba fallando en el peor momento, y una red que se revis
 |---|---|
 | [Teoría](/ud08-monitorizacion/ud08-teoria/) | Registros de flujo, réplica de tráfico, análisis de accesibilidad, métricas y alarmas de red, registro de cambios con CloudTrail, auditoría automática con plantillas, línea de órdenes y SDK (1,5 h) |
 | [Prácticas](/ud08-monitorizacion/ud08-practicas/) | Registros de flujo con Athena, alarmas de salud y conectividad, auditoría automática con Python y práctica final (5,5 h) |
+| [Juego](/ud08-monitorizacion/ud08-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (1,5 h de teoría y 5,5 h de prácticas).
