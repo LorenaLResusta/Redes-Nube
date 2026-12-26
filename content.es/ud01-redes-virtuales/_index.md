@@ -13,5 +13,6 @@ Toda la infraestructura de TaquillaAlacant vivirá dentro de una **red virtual p
 |---|---|
 | [Teoría](/ud01-redes-virtuales/ud01-teoria/) | Regiones y zonas, VPC y CIDR, subredes y direcciones reservadas, tablas de rutas, puerta de enlace a Internet, grupos de seguridad frente a ACL de red (3 h) |
 | [Prácticas](/ud01-redes-virtuales/ud01-practicas/) | Plan de direcciones, VPC en la consola, la misma VPC con OpenTofu, reglas por función y tarea del proyecto (7 h) |
+| [Juego](/ud01-redes-virtuales/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 10 horas (3 h de teoría y 7 h de prácticas).

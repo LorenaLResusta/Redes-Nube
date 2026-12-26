@@ -162,6 +162,9 @@ En noviembre de 2022, la preventa de entradas de *The Eras Tour* recibió unos *
 {{< recurso tipo="Docs" titulo="Optimizar la caché con CloudFront" autor="AWS" url="https://docs.aws.amazon.com/es_es/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html" desc="Políticas de caché, cabeceras y TTL." >}}
 {{< recurso tipo="Docs" titulo="MDN: Cache-Control" autor="Mozilla" url="https://developer.mozilla.org/es/docs/Web/HTTP/Headers/Cache-Control" desc="Cómo controla el origen lo que se guarda en caché." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-balanceo-escalado/ud04-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Elastic Load Balancing User Guide*.

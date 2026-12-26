@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Para qué sirve una puerta NAT?"
+  o: ["Para que lo privado salga a Internet sin que nadie entre", "Para publicar una web", "Para resolver nombres", "Para cifrar"]
+  e: "Ideal para descargar actualizaciones."
+  ref: "2-nat-de-origen-en-la-nube"
+- q: "¿Dónde se coloca la puerta NAT?"
+  o: ["En una subred pública", "En la de datos", "En la oficina", "En el balanceador"]
+  e: "Necesita salir por la IGW."
+  ref: "2-nat-de-origen-en-la-nube"
+- q: "¿Hace falta NAT con IPv6?"
+  o: ["No: se usa una puerta de enlace solo de salida", "Sí, siempre", "Solo en Windows", "IPv6 no sale a Internet"]
+  e: "Las direcciones IPv6 son globales. Lo que se limita es la entrada."
+  ref: "3-ipv6-y-la-puerta-de-enlace-solo-de-salida"
+- q: "Un cliente tiene que permitir tu IP en su cortafuegos. ¿Qué necesitas?"
+  o: ["Una IP elástica", "Una IP automática", "Una IP privada", "Un nombre corto"]
+  e: "La automática cambia al parar la instancia."
+  ref: "1-tipos-de-direcciones-de-una-instancia"
+- q: "¿Qué evitas con Session Manager?"
+  o: ["Abrir el puerto 22", "Usar permisos", "Tener registros", "Usar instancias"]
+  e: "Cada sesión queda además registrada."
+  ref: "4-administrar-sin-abrir-puertos"
+- q: "La factura de NAT se ha disparado. ¿Qué suele ser?"
+  o: ["Mucho tráfico a S3 que podría ir por un punto de enlace", "Demasiadas subredes", "El DNS", "La IPv6"]
+  e: "El punto de enlace de tipo Gateway para S3 es gratuito."
+  ref: "2-nat-de-origen-en-la-nube"
+- q: "¿Qué dirección ve la propia instancia en su tarjeta de red?"
+  o: ["La privada", "La pública", "La elástica", "Ninguna"]
+  e: "La nube traduce la pública por fuera."
+  ref: "1-tipos-de-direcciones-de-una-instancia"
+parejas:
+- ["IP elástica", "Pública y fija"]
+- ["SNAT", "Cambia el origen"]
+- ["DNAT", "Cambia el destino"]
+- ["EIGW", "Salida IPv6 sin entrada"]
+- ["Bastión", "Equipo de paso para administrar"]
+- ["`source/dest check`", "Se desactiva en una instancia NAT"]
+caza:
+  titulo: "Tablas de rutas con tres errores"
+  lineas:
+  - ["Tabla pública"]
+  - ["  10.20.0.0/16   local"]
+  - ["  0.0.0.0/0      igw-taquilla"]
+  - ["Tabla privada, zona a"]
+  - ["  10.20.0.0/16   local"]
+  - ["  0.0.0.0/0      igw-taquilla", "Sin IP pública no sale, y la hace pública. Es la NAT de la zona a."]
+  - ["Tabla privada, zona b"]
+  - ["  10.20.0.0/16   local"]
+  - ["  0.0.0.0/0      nat-zona-a", "Si cae la zona a, la b se queda sin salida. Cada zona usa su NAT."]
+  - ["Tabla de datos"]
+  - ["  10.20.0.0/16   local"]
+  - ["  ::/0           igw-taquilla", "Permite entrar desde Internet por IPv6. Se quita o se usa una puerta solo de salida."]

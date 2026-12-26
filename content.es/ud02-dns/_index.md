@@ -13,5 +13,6 @@ Nadie se aprende direcciones IP: los clientes escriben `www.taquilla…` y los s
 |---|---|
 | [Teoría](/ud02-dns/ud02-teoria/) | Repaso de DNS, el resolvedor de la VPC, zonas públicas y privadas, subzonas y delegación, tipos de registro y alias, políticas de enrutamiento y comprobaciones de estado, DNS híbrido (2 h) |
 | [Prácticas](/ud02-dns/ud02-practicas/) | Zona privada enlazada a la VPC, zona pública con subzona delegada, registros ponderados con comprobación de estado y tarea del proyecto (5 h) |
+| [Juego](/ud02-dns/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (2 h de teoría y 5 h de prácticas).

@@ -13,5 +13,6 @@ La web de TaquillaAlacant recibe a diario escaneos, intentos de inyección SQL y
 |---|---|
 | [Teoría](/ud07-seguridad-perimetral/ud07-teoria/) | Defensa en capas, cortafuegos de la nube y de terceros, enrutamiento de entrada e inserción de dispositivos, WAF y OWASP CRS, IDS e IPS, política de seguridad y matriz de flujos (2,5 h) |
 | [Prácticas](/ud07-seguridad-perimetral/ud07-practicas/) | Cortafuegos de inspección con nftables, WAF, IPS con Suricata, política de seguridad de la red y tarea del proyecto (6,5 h) |
+| [Juego](/ud07-seguridad-perimetral/ud07-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 9 horas (2,5 h de teoría y 6,5 h de prácticas).

@@ -134,6 +134,9 @@ En julio de 2024 se publicó una vulnerabilidad de OpenSSH que permitía ejecuta
 {{< recurso tipo="Docs" titulo="Session Manager" autor="AWS" url="https://docs.aws.amazon.com/es_es/systems-manager/latest/userguide/session-manager.html" desc="Acceso a instancias sin puertos abiertos ni claves SSH." >}}
 {{< recurso tipo="Docs" titulo="Wiki de nftables" autor="netfilter.org" url="https://wiki.nftables.org/" desc="Tablas, cadenas, NAT y registro con nftables." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-direccionamiento-nat/ud03-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *New – AWS Public IPv4 Address Charge* (2023).

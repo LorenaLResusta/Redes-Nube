@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Es transitivo el emparejamiento de VPC?"
+  o: ["No: A con B y B con C no une A con C", "Sí", "Solo en la misma región", "Solo con IPv6"]
+  e: "Con muchas VPC se usa un concentrador."
+  ref: "1-emparejamiento-de-vpc-peering"
+- q: "¿Qué falta si el emparejamiento está activo, pero no hay comunicación?"
+  o: ["Las rutas en los dos lados", "Un dominio", "Una NAT", "Otra región"]
+  e: "Y que los grupos de seguridad lo permitan."
+  ref: "1-emparejamiento-de-vpc-peering"
+- q: "¿Qué ventaja tiene Transit Gateway?"
+  o: ["Cada VPC se conecta una vez y no con todas las demás", "Es gratis", "Cifra siempre", "No necesita rutas"]
+  e: "Con 10 VPC, en malla harían falta 45 emparejamientos."
+  ref: "2-concentradores-de-tránsito-transit-gateway"
+- q: "¿Cómo separas pruebas de producción en el mismo concentrador?"
+  o: ["Con tablas de rutas distintas", "Con otro nombre", "Con un color", "No se puede"]
+  e: "Si no hay ruta, no hay camino."
+  ref: "2-concentradores-de-tránsito-transit-gateway"
+- q: "¿Qué comparte AWS RAM?"
+  o: ["Recursos, como subredes, con otras cuentas", "Memoria", "Contraseñas", "Facturas"]
+  e: "Un equipo central lleva la red y los demás la usan."
+  ref: "3-redes-compartidas"
+- q: "¿Qué diferencia un punto de enlace de interfaz de uno de tipo Gateway?"
+  o: ["El de interfaz es una tarjeta de red con IP privada", "Ninguna", "El Gateway cuesta más", "El de interfaz solo sirve para S3"]
+  e: "El de tipo Gateway se añade a la tabla de rutas."
+  ref: "4-puntos-de-enlace-llegar-a-los-servicios-sin-internet"
+- q: "¿Qué limita una política de punto de enlace?"
+  o: ["A qué recursos se puede llegar por él", "La velocidad", "El número de VPC", "El precio"]
+  e: "Por ejemplo, solo al bucket de copias."
+  ref: "5-políticas-quién-puede-usar-qué"
+parejas:
+- ["Peering", "Une dos VPC"]
+- ["Transit Gateway", "Concentrador"]
+- ["PrivateLink", "Servicio por IP privada"]
+- ["Gateway endpoint", "S3 y DynamoDB"]
+- ["VPC compartida", "Subredes usadas por otras cuentas"]
+- ["Propagación", "Rutas que se aprenden solas"]
+caza:
+  titulo: "Conexión entre tres VPC con tres errores"
+  lineas:
+  - ["produccion   10.20.0.0/16"]
+  - ["pruebas      10.30.0.0/16"]
+  - ["compartida   10.20.128.0/17", "Se solapa con producción y no se podrán conectar."]
+  - ["Concentrador con tres conexiones"]
+  - ["Tabla de rutas del concentrador: una sola para todas", "Así pruebas llega a producción. Se separa en dos tablas."]
+  - ["En cada VPC: ruta a las otras por el concentrador"]
+  - ["Punto de enlace Gateway para S3 en producción"]
+  - ["Política del punto de enlace: Allow, Principal *, Resource *", "Permite copiar datos a cualquier bucket. Se limita a los tuyos."]

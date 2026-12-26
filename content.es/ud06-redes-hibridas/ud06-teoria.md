@@ -169,6 +169,9 @@ En febrero de 2008, el Gobierno de Pakistán ordenó bloquear YouTube. Un operad
 {{< recurso tipo="Docs" titulo="¿Qué es AWS Site-to-Site VPN?" autor="AWS" url="https://docs.aws.amazon.com/es_es/vpn/latest/s2svpn/VPC_VPN.html" desc="Pasarelas, túneles, BGP y configuración de dispositivos de cliente." >}}
 {{< recurso tipo="Docs" titulo="¿Qué es AWS Direct Connect?" autor="AWS" url="https://docs.aws.amazon.com/es_es/directconnect/latest/UserGuide/Welcome.html" desc="Conexiones, interfaces virtuales, ubicaciones y MACsec." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-redes-hibridas/ud06-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - RFC 4271. *A Border Gateway Protocol 4 (BGP-4)*.

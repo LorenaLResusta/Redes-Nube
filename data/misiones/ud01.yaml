@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Por qué se reparten las subredes en dos zonas de disponibilidad?"
+  o: ["Para seguir funcionando si cae una", "Para tener más IP", "Para pagar menos", "Porque es obligatorio"]
+  e: "Una subred vive en una sola zona."
+  ref: "1-regiones-y-zonas-de-disponibilidad"
+- q: "¿Qué diferencia a un grupo de seguridad de una ACL de red?"
+  o: ["El grupo recuerda la conexión y la ACL no", "Ninguna", "La ACL va en la instancia", "El grupo permite denegar"]
+  e: "En la ACL hay que permitir también la vuelta."
+  ref: "5-filtrar-el-tráfico-grupos-de-seguridad-y-acl-de-red"
+- q: "¿En qué subred pones la base de datos?"
+  o: ["En una privada, sin ruta a Internet", "En una pública", "En cualquiera", "En la del balanceador"]
+  e: "Solo la aplicación necesita llegar a ella."
+  ref: "3-subredes"
+- q: "¿Cuántas direcciones tiene un /24?"
+  o: ["256", "24", "128", "1.024"]
+  e: "AWS reserva 5 en cada subred, así que quedan 251."
+  ref: "3-subredes"
+- q: "Una instancia no llega a Internet. ¿Qué miras primero?"
+  o: ["La tabla de rutas de su subred", "El color del panel", "El nombre de la VPC", "La factura"]
+  e: "Tiene que haber ruta 0.0.0.0/0 y una IP pública o una NAT."
+  ref: "4-tablas-de-rutas-y-puertas-de-enlace"
+- q: "¿Qué ventaja tiene describir la red en código?"
+  o: ["Se puede revisar, repetir y comparar", "Es más rápida", "No cuesta dinero", "Evita los firewalls"]
+  e: "Y si alguien la rompe, sabes cómo estaba."
+  ref: "6-la-red-como-código"
+- q: "¿Por qué se planifica el rango antes de crear la VPC?"
+  o: ["Dos redes con el mismo rango no se pueden conectar", "Porque no se puede ampliar jamás", "Por estética", "Para ahorrar"]
+  e: "Piensa en la oficina y en las otras VPC."
+  ref: "2-la-vpc-y-su-rango-de-direcciones"
+parejas:
+- ["VPC", "Tu red privada en la nube"]
+- ["IGW", "Puerta de enlace a Internet"]
+- ["Tabla de rutas", "Decide por dónde sale el tráfico"]
+- ["Grupo de seguridad", "Filtro con estado"]
+- ["ACL de red", "Filtro sin estado"]
+- ["Región", "Conjunto de zonas"]
+caza:
+  titulo: "Diseño de red con tres errores"
+  lineas:
+  - ["VPC taquilla: 10.20.0.0/16"]
+  - ["publica-a   10.20.0.0/24    zona a   balanceador"]
+  - ["publica-b   10.20.1.0/24    zona b   balanceador"]
+  - ["app-a       10.20.10.0/24   zona a   servidores"]
+  - ["app-b       10.20.10.0/25   zona b   servidores", "Se solapa con app-a. Tiene que ser otro rango, como 10.20.11.0/24."]
+  - ["datos-a     10.20.20.0/24   zona a   base de datos"]
+  - ["datos-b     10.20.21.0/24   zona a   réplica", "Las dos en la zona a: si cae, caen ambas. La réplica va en la b."]
+  - ["Grupo web: entra 443 desde el balanceador"]
+  - ["Grupo datos: entra 5432 desde 0.0.0.0/0", "Abre la base de datos a todo el mundo. Solo desde el grupo de la aplicación."]

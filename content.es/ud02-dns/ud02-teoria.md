@@ -151,6 +151,9 @@ El 4 de octubre de 2021, un cambio de configuración retiró las rutas BGP hacia
 {{< recurso tipo="Interactivo" titulo="How DNS Works" autor="DNSimple" url="https://howdns.works/" desc="Cómic que explica la resolución paso a paso." >}}
 {{< recurso tipo="Docs" titulo="Zona .internal (ICANN)" autor="ICANN" url="https://www.icann.org/en/board-activities-and-meetings/materials/approved-resolutions-special-meeting-of-the-icann-board-29-07-2024-en" desc="Resolución que reserva .internal para redes privadas." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-dns/ud02-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Amazon Route 53 Developer Guide*.

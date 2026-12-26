@@ -13,5 +13,6 @@ TaquillaAlacant separa la monitorización y las copias de seguridad en una VPC d
 |---|---|
 | [Teoría](/ud05-interconexion/ud05-teoria/) | Emparejamiento de VPC y sus límites, redes compartidas, Transit Gateway y topologías en estrella, puntos de enlace de pasarela y de interfaz, PrivateLink, políticas de punto de enlace y de recurso (2,5 h) |
 | [Prácticas](/ud05-interconexion/ud05-practicas/) | Emparejamiento producción–compartida, S3 por un punto de enlace con política de bucket, punto de enlace de interfaz, reto de topología en estrella y tarea del proyecto (5,5 h) |
+| [Juego](/ud05-interconexion/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 8 horas (2,5 h de teoría y 5,5 h de prácticas).

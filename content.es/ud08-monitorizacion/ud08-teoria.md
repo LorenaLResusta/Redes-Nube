@@ -135,6 +135,9 @@ Los atacantes robaron los datos de unos 40 millones de tarjetas de la cadena Tar
 {{< recurso tipo="Docs" titulo="Alarmas de CloudWatch" autor="AWS" url="https://docs.aws.amazon.com/es_es/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html" desc="Umbrales, periodos y notificaciones con SNS." >}}
 {{< recurso tipo="Docs" titulo="Boto3: cliente de EC2" autor="AWS" url="https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html" desc="Todas las operaciones de red desde Python." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud08-monitorizacion/ud08-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - AWS. *Logging IP traffic using VPC Flow Logs*.

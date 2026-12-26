@@ -1,0 +1,47 @@
+quiz:
+- q: "¿En qué capa trabaja un balanceador de aplicación?"
+  o: ["En la 7: entiende HTTP", "En la 2", "En la 3", "En la 1"]
+  e: "El de red trabaja en la 4: TCP y UDP."
+  ref: "1-tipos-de-balanceador"
+- q: "¿Qué es un grupo de destino?"
+  o: ["Los servidores que reciben el tráfico y cómo se comprueban", "Un grupo de usuarios", "Una subred", "Una lista negra"]
+  e: "Cada regla del balanceador envía a uno."
+  ref: "2-piezas-de-un-balanceador-de-aplicación"
+- q: "Un servidor responde 500 a la comprobación de estado. ¿Qué hace el balanceador?"
+  o: ["Deja de enviarle peticiones", "Lo borra siempre", "Le envía más", "Avisa al público"]
+  e: "El grupo de escalado puede reemplazarlo."
+  ref: "2-piezas-de-un-balanceador-de-aplicación"
+- q: "¿Qué política mantiene la CPU cerca del 50 %?"
+  o: ["Seguimiento de objetivo", "Programada", "Manual", "Ninguna"]
+  e: "Funciona como un termostato."
+  ref: "3-escalado"
+- q: "¿Qué ventaja da una CDN?"
+  o: ["Entrega el contenido desde un sitio cercano", "Escribe el contenido", "Guarda la base de datos", "Sustituye al DNS"]
+  e: "Además quita carga a tus servidores."
+  ref: "4-la-caché-perimetral-cdn"
+- q: "¿Cómo actualizas una imagen sin invalidar la caché?"
+  o: ["Cambiando su nombre, por ejemplo `cartel.v2.webp`", "Esperando un año", "Borrando la CDN", "Con un F5"]
+  e: "Los ficheros con versión en el nombre pueden cachearse mucho tiempo."
+  ref: "4-la-caché-perimetral-cdn"
+- q: "¿Qué no debe guardar nunca la caché?"
+  o: ["Páginas personales, como «Mi cuenta»", "El logotipo", "La hoja de estilos", "Las fuentes"]
+  e: "Otra persona podría ver tus datos."
+  ref: "4-la-caché-perimetral-cdn"
+parejas:
+- ["ALB", "Reparte según ruta y dominio"]
+- ["NLB", "Muy rápido, con IP fija"]
+- ["Listener", "Puerto en el que escucha"]
+- ["TTL de caché", "Tiempo que se guarda"]
+- ["Periodo de gracia", "Espera antes de comprobar un servidor nuevo"]
+- ["Tasa de aciertos", "Peticiones que sirve la caché"]
+caza:
+  titulo: "Configuración de escalado con tres errores"
+  lineas:
+  - ["Balanceador: público, en dos zonas"]
+  - ["Listener 80: redirige a 443"]
+  - ["Listener 443: envía al grupo web"]
+  - ["Comprobación de estado: GET / cada 30 s, y se acepta cualquier código", "Un 500 contaría como correcto. Se exige 200 en una ruta como /salud."]
+  - ["Grupo de escalado: mínimo 1, máximo 6, en dos zonas", "Con uno solo, un fallo deja la web caída. El mínimo es 2."]
+  - ["Objetivo: CPU media del 50 %"]
+  - ["Acción programada: mínimo 6 antes de abrir la venta"]
+  - ["Sesiones: guardadas en el disco de cada servidor", "Se pierden al reducir servidores. Van en una caché compartida."]

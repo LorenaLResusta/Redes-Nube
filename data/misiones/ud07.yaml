@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué es la defensa en capas?"
+  o: ["Varios controles, para que un fallo no baste", "Un solo cortafuegos muy bueno", "Muchas subredes", "Un antivirus"]
+  e: "Borde, red, equipo, aplicación y datos."
+  ref: "1-defensa-en-capas"
+- q: "¿Qué protege AWS Shield?"
+  o: ["Contra ataques de denegación de servicio", "Contra el phishing", "Los discos", "Las contraseñas"]
+  e: "La versión estándar se incluye sin coste."
+  ref: "1-defensa-en-capas"
+- q: "¿Qué ataque frena un WAF?"
+  o: ["Una inyección SQL", "Un cable cortado", "Un disco lleno", "Un portátil robado"]
+  e: "Mira el contenido de la petición HTTP."
+  ref: "3-waf-el-cortafuegos-de-aplicaciones-web"
+- q: "¿Qué regla limita a quien prueba miles de contraseñas?"
+  o: ["Una de límite de peticiones por IP", "Una de geolocalización", "Una de DNS", "Una de caché"]
+  e: "Con muchas IP distintas hacen falta más medidas."
+  ref: "3-waf-el-cortafuegos-de-aplicaciones-web"
+- q: "¿Por qué el tráfico de ida y vuelta debe pasar por el mismo cortafuegos?"
+  o: ["Uno con estado necesita ver toda la conexión", "Por el precio", "Por la hora", "No hace falta"]
+  e: "Si solo ve la mitad, corta la conexión."
+  ref: "2-insertar-un-cortafuegos-con-el-enrutamiento"
+- q: "Activas un IPS y se bloquean ventas reales. ¿Qué pasó?"
+  o: ["Un falso positivo: faltó probar antes en modo de aviso", "Un ataque", "Una mejora", "Un corte de luz"]
+  e: "Primero se observa, después se bloquea."
+  ref: "4-ids-e-ips"
+- q: "¿Qué contiene la política de seguridad de la red?"
+  o: ["Qué se permite, por qué, quién lo aprueba y cuándo se revisa", "Las contraseñas", "El plano del edificio", "La factura"]
+  e: "Cada regla del cortafuegos debe poder explicarse."
+  ref: "5-la-política-de-seguridad-de-la-red"
+parejas:
+- ["WAF", "Filtra HTTP"]
+- ["IDS", "Avisa"]
+- ["IPS", "Bloquea"]
+- ["Network Firewall", "Inspecciona el tráfico de la VPC"]
+- ["Modo Count", "Cuenta sin bloquear"]
+- ["Lista de denegación", "Lo que nunca pasa"]
+caza:
+  titulo: "Reglas de seguridad de red con tres errores"
+  lineas:
+  - ["Red de la taquilla · reglas aprobadas"]
+  - ["1. 443 desde Internet al balanceador"]
+  - ["2. 8000 desde el balanceador a la aplicación"]
+  - ["3. 5432 desde la aplicación a la base de datos"]
+  - ["4. 22 desde Internet a todos los servidores, para soporte", "Se administra con Session Manager o VPN, sin abrir el 22 al mundo."]
+  - ["5. Salida solo a destinos conocidos"]
+  - ["6. Regla temporal del 3 de marzo: todo permitido, sin fecha de fin", "Lo temporal sin fecha se queda para siempre. Lleva caducidad y responsable."]
+  - ["7. WAF en modo de aviso desde hace dos años", "Avisa, pero no protege. Tras ajustar las reglas se pasa a bloquear."]
+  - ["8. Revisión de reglas cada seis meses"]

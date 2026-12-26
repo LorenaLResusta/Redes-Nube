@@ -1,0 +1,50 @@
+quiz:
+- q: "Un registro de flujo muestra REJECT. ¿Qué significa?"
+  o: ["Un grupo de seguridad o una ACL lo ha bloqueado", "El servidor está apagado", "El DNS falla", "La web dio un error 500"]
+  e: "ACCEPT solo dice que la red lo dejó pasar."
+  ref: "1-registros-de-flujo"
+- q: "¿Qué puedes saber con los registros de flujo?"
+  o: ["Quién habla con quién, por qué puerto y cuánto", "El texto de los mensajes", "Las contraseñas", "El navegador"]
+  e: "Son como la factura del teléfono: llamadas sin contenido."
+  ref: "1-registros-de-flujo"
+- q: "¿Qué servicio dice quién cambió una regla?"
+  o: ["CloudTrail", "CloudFront", "Route 53", "S3"]
+  e: "Registra las llamadas a la API con usuario y hora."
+  ref: "4-auditoría-de-cambios-cloudtrail"
+- q: "¿Qué hace AWS Config?"
+  o: ["Comprueba si los recursos cumplen tus reglas", "Configura tu portátil", "Reparte tráfico", "Crea copias"]
+  e: "Por ejemplo, «ningún grupo con el 22 abierto a todos»."
+  ref: "2-análisis-de-la-configuración"
+- q: "¿Qué métrica del balanceador indica servidores con problemas?"
+  o: ["`UnHealthyHostCount`", "`BucketSizeBytes`", "`CPUCredit`", "`FreeStorage`"]
+  e: "Una alarma cuando es mayor que cero te avisa pronto."
+  ref: "3-métricas-y-alarmas-de-red"
+- q: "¿Qué es la remediación automática?"
+  o: ["Corregir solo un cambio peligroso y avisar", "Reiniciar todo cada noche", "Contratar soporte", "Borrar registros"]
+  e: "Empieza por acciones pequeñas y reversibles."
+  ref: "5-automatizar-la-seguridad-de-la-red"
+- q: "¿Dónde guardas los registros de auditoría?"
+  o: ["En otra cuenta, sin permiso para borrarlos", "En el mismo servidor", "En un correo", "En ninguna parte"]
+  e: "Quien ataca intenta borrar sus huellas."
+  ref: "4-auditoría-de-cambios-cloudtrail"
+parejas:
+- ["VPC Flow Logs", "Conexiones de la red"]
+- ["CloudTrail", "Cambios y quién los hizo"]
+- ["CloudWatch", "Métricas y alarmas"]
+- ["Reachability Analyzer", "¿Existe un camino?"]
+- ["EventBridge", "Reacciona a eventos"]
+- ["Athena", "SQL sobre registros"]
+caza:
+  titulo: "Guion de auditoría en Python con tres fallos"
+  lineas:
+  - ["import boto3"]
+  - ["ec2 = boto3.client(\"ec2\", region_name=\"eu-south-2\","]
+  - ["                   aws_access_key_id=\"AKIA...\")", "Nunca se escriben claves en el código. boto3 usa el rol o el perfil."]
+  - ["abiertos = []"]
+  - ["for g in ec2.describe_security_groups()[\"SecurityGroups\"]:", "Solo lee la primera página. Con muchos grupos se usa un paginador."]
+  - ["    for p in g[\"IpPermissions\"]:"]
+  - ["        for r in p.get(\"IpRanges\", []):"]
+  - ["            if r[\"CidrIp\"] == \"0.0.0.0/0\" and p.get(\"FromPort\") == 22:", "Se escapan los rangos (0-1024), «todos los puertos» y IPv6 (::/0)."]
+  - ["                abiertos.append(g[\"GroupId\"])"]
+  - ["print(len(abiertos), \"grupos abiertos:\", abiertos)"]
+  - ["raise SystemExit(1 if abiertos else 0)"]
