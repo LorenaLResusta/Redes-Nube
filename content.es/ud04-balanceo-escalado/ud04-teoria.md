@@ -36,6 +36,8 @@ Un solo servidor es un punto de fallo y tiene un techo de rendimiento. La nube p
 
 En otros proveedores los nombres cambian, pero la idea es la misma: Azure Application Gateway y Load Balancer, Google Cloud HTTP(S) Load Balancing y Network Load Balancing, o HAProxy y nginx si lo montas tú.
 
+{{< ilustra id="ud04-l4-l7" alt="Un balanceador de capa 4 solo ve direcciones y puertos: reparte conexiones sin mirar dentro. Uno de capa 7 lee la petición y puede mandar /api a un grupo y /fotos a otro." pie="El de capa 7 abre el sobre; el de capa 4 solo mira la dirección." >}}
+
 ## 2. Piezas de un balanceador de aplicación
 
 ```mermaid
@@ -74,6 +76,8 @@ Un servidor tarda en salir *intervalo × umbral de fallo*: con 10 s y 2, unos 20
 | Límite | El tipo de instancia más grande | Prácticamente ninguno |
 | Requisito | Ninguno | La aplicación **no guarda estado** en el servidor |
 | Ejemplo | `t3.micro` → `t3.large` | De 2 a 8 servidores |
+
+{{< ilustra id="ud04-autoescalado" alt="Autoescalado con seguimiento de objetivo al 50 por ciento de CPU. Al abrir la venta sube la carga y se pasa de dos servidores a cinco; al terminar vuelve a dos. Nunca baja del mínimo ni pasa del máximo." pie="Los servidores siguen a la carga, siempre entre el mínimo y el máximo." >}}
 
 ### 3.1 Grupos de autoescalado
 

@@ -142,6 +142,8 @@ Unir la oficina (`192.168.50.0/24`) con la VPC de producción (`10.20.0.0/16`) m
 
 #### Desarrollo
 
+{{< ilustra id="ud06-p-ipsec" alt="Mapa de la práctica: a la izquierda la oficina, 192.168.50.0/24, con pc-oficina y gw-oficina. A la derecha la VPC, 10.20.0.0/16, con vpn-nube y los servidores. El túnel IPsec une los dos routers." pie="El mapa de lo que vas a montar." >}}
+
 {{% steps %}}
 
 1. **Los dos routers VPN.**

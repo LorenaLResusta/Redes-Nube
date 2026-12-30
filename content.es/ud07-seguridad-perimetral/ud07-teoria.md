@@ -37,6 +37,8 @@ Los grupos de seguridad y las ACL de la UD01 deciden **quién puede hablar con q
 
 Principios: **denegar por defecto**, **mínimo privilegio** en cada flujo, **registrar** lo que se bloquea y lo que se permite en los puntos críticos, y que ninguna capa dependa de que la anterior funcione.
 
+{{< ilustra id="ud07-capas" alt="La petición pasa varias defensas seguidas: protección contra avalanchas, filtro de aplicación, grupo de seguridad y el propio servidor. Lo que se le escapa a una lo puede parar la siguiente." pie="Ninguna capa es perfecta; por eso hay varias." >}}
+
 ## 2. Insertar un cortafuegos con el enrutamiento
 
 En la nube no hay cables que pasen por un cortafuegos: el tráfico pasa por donde dicen las **tablas de rutas**. Para que todo lo que entra de Internet se inspeccione antes de llegar a las subredes públicas, AWS permite asociar una tabla de rutas **a la propia puerta de enlace a Internet** (*ingress routing* o asociación de borde):
@@ -95,6 +97,8 @@ La alternativa libre es **ModSecurity** (o su sucesor **Coraza**) con el **OWASP
 | Qué hace | Alerta | Alerta y **descarta** |
 | Riesgo | Llega tarde | Si falla o se equivoca, corta tráfico legítimo |
 | En la nube | *VPC Traffic Mirroring* hacia el sensor | En el cortafuegos de inspección (NFQUEUE) |
+
+{{< ilustra id="ids-ips" alt="El IDS recibe una copia del tráfico y avisa, pero el ataque llega. El IPS está en medio del camino y lo bloquea; si se equivoca, también corta tráfico bueno." pie="El IDS mira desde un lado y avisa; el IPS está en medio y corta." >}}
 
 **Suricata** es un IDS/IPS libre que analiza protocolos (HTTP, TLS, DNS…) y aplica **firmas**:
 
