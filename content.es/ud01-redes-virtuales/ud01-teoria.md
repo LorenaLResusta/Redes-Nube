@@ -34,6 +34,8 @@ En un centro de datos propio, la red son cables, conmutadores y routers. En la n
 
 Una VPC pertenece a **una región** y abarca **todas sus zonas**. Cada subred, en cambio, vive en **una sola zona**. Por eso la regla básica de diseño es: **cada capa, en al menos dos zonas**. Si cae un centro de datos, la otra zona sigue sirviendo.
 
+{{< ilustra id="ud01-region-zona" alt="Una región contiene varias zonas de disponibilidad, que son edificios separados. La red virtual abarca toda la región, pero cada subred vive en una sola zona. Si cae una zona, la otra sigue." pie="La VPC ocupa la región; cada subred, una sola zona." >}}
+
 > [!NOTE]
 > El Learner Lab de AWS Academy trabaja en `us-east-1` (y permite `us-west-2`). En una empresa española elegirías `eu-south-2` o `eu-west-3` por latencia y por protección de datos. La red se diseña igual en todas.
 
@@ -91,6 +93,8 @@ AWS reserva **5 direcciones** de cada subred. En `10.20.10.0/24`:
 
 Un `/24` deja, por tanto, **251** direcciones útiles, y un `/28`, solo **11**.
 
+{{< ilustra id="ud01-reservadas" alt="En una subred 10.20.10.0/24 hay 256 direcciones. Cinco no se pueden usar: la .0 es la red, la .1 el router, la .2 el DNS, la .3 está guardada y la .255 es la última. Quedan 251." pie="256 direcciones menos 5 reservadas: 251." >}}
+
 ## 4. Tablas de rutas y puertas de enlace
 
 Cada subred está asociada a **una tabla de rutas**. Toda tabla tiene una ruta `local` que no se puede borrar: todo el rango de la VPC es alcanzable desde cualquier subred. El resto lo decides tú:
@@ -137,6 +141,8 @@ AWS ofrece dos filtros que trabajan juntos:
 | Orden | Se evalúan todas | Por número, de menor a mayor; la primera que coincide gana |
 | Origen | IP, rango, lista de prefijos **u otro grupo de seguridad** | Solo rangos IP |
 | Por defecto | Niega toda la entrada, permite toda la salida | La ACL por defecto lo permite todo |
+
+{{< ilustra id="ud01-sg-acl" alt="La ACL está en la puerta de la subred y no recuerda: hay que permitir la ida y la vuelta. El grupo de seguridad rodea cada servidor y sí recuerda: si dejó entrar la petición, la respuesta sale sola." pie="El grupo de seguridad recuerda la conexión; la ACL no." >}}
 
 ### 5.1 Grupos de seguridad por función
 

@@ -36,6 +36,8 @@ Un **emparejamiento** une dos VPC (de la misma o de distinta cuenta, de la misma
 | 4. Grupos de seguridad que admitan el tráfico del otro lado | En las dos |
 | 5. (Opcional) Resolución DNS de nombres privados del otro lado | Opción del emparejamiento |
 
+{{< ilustra id="ud05-no-transitivo" alt="La red A está emparejada con B, y B con C. Pero A no llega a C pasando por B: hace falta otro emparejamiento o una pasarela de tránsito." pie="A habla con B y B con C, pero A no llega a C a través de B." >}}
+
 ### 1.1 Límites que condicionan el diseño
 
 - **Sin solapamiento**: los rangos de las dos VPC no pueden coincidir en nada.
@@ -86,6 +88,8 @@ Sin puntos de enlace, un servidor privado que sube una copia a S3 sale por la NA
 | Coste | **Gratis** | ~0,01 $/h por zona + 0,01 $/GB 💶 |
 
 **PrivateLink** sirve también para publicar **tus** servicios a otras VPC o clientes, detrás de un balanceador de red, sin emparejar redes ni exponer rangos: el cliente solo ve una IP de su propia subred.
+
+{{< ilustra id="ud05-endpoint" alt="Dos caminos de un servidor a S3. Sin punto de enlace, el tráfico pasa por la NAT, que se paga por giga. Con un punto de enlace va directo por dentro de la red del proveedor." pie="El punto de enlace evita salir y evita pagar la NAT." >}}
 
 > [!NOTE]
 > Para que Session Manager funcione en una subred **sin NAT** hacen falta tres puntos de enlace de interfaz: `ssm`, `ssmmessages` y `ec2messages`. Es la forma habitual de administrar subredes aisladas.

@@ -68,6 +68,8 @@ Las VPN y los enlaces dedicados de todos los proveedores usan BGP para intercamb
 
 Recomendaciones actuales: IKEv2, AES-GCM de 256 bits, grupos de curva elíptica (`ecp384`) o `curve25519` con secreto perfecto hacia delante (PFS), y **certificados** en producción (la clave compartida, solo en el laboratorio y bien larga).
 
+{{< ilustra id="ud06-ipsec" alt="Un paquete entre dos redes privadas. El router de la oficina lo mete entero, cifrado, dentro de otro paquete con direcciones públicas. En internet solo se ve el de fuera; el otro router lo saca." pie="Por internet solo se ven las direcciones de los dos routers." >}}
+
 ### 2.1 Basada en políticas o basada en rutas
 
 | | **Basada en políticas** | **Basada en rutas** |

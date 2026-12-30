@@ -61,6 +61,8 @@ El **conjunto de opciones DHCP** de la VPC dice a las instancias qué servidores
 
 El mismo nombre puede existir en una zona pública y en una privada a la vez (**horizonte dividido**, *split-horizon*): `api.taquilla…` resuelve a la IP pública desde fuera y a la privada desde dentro de la VPC.
 
+{{< ilustra id="ud02-dns-doble" alt="El mismo nombre, taquilla.example, se resuelve de dos maneras. Desde internet, la zona pública devuelve la dirección pública. Desde dentro de la red, la zona privada devuelve la dirección interna." pie="El mismo nombre y dos respuestas, según desde dónde se pregunte." >}}
+
 > [!NOTE]
 > `.internal` está reservado desde 2024 para uso privado, así que nunca chocará con un dominio real. Evita inventarte dominios como `taquilla.local` (lo usa mDNS) o `taquilla.com` (alguien puede registrarlo).
 
@@ -101,6 +103,8 @@ Un `CNAME` no puede estar en la cima de la zona (`taquilla…` a secas, porque a
 | **Respuesta multivalor** | Hasta 8 IP sanas al azar | Reparto sencillo sin balanceador |
 
 Una **comprobación de estado** (*health check*) pide cada 30 o 10 segundos una URL (`/salud`) desde varios puntos del mundo. Si falla, Route 53 deja de dar ese registro. Las comprobaciones también generan métricas en CloudWatch para crear alarmas (UD08).
+
+{{< ilustra id="ud02-ponderado" alt="Enrutamiento ponderado: de cada diez preguntas al DNS, nueve reciben la dirección de la web actual y una la de la nueva. Si la nueva falla la comprobación, deja de darse." pie="El DNS reparte respuestas: sirve para probar una versión con pocos usuarios." >}}
 
 {{< sabias titulo="¿Por qué se llama Route 53?" fuente="AWS · Amazon Route 53 FAQs" url="https://aws.amazon.com/route53/faqs/" >}}
 El nombre juega con dos ideas: el **puerto 53**, por el que viajan las consultas DNS, y las carreteras americanas como la mítica *Route 66*. Route 53 es además uno de los pocos servicios de AWS con un compromiso de disponibilidad del **100 %**: cada zona se reparte entre cuatro servidores de nombres en dominios de primer nivel distintos (`.com`, `.net`, `.org`, `.co.uk`) para que la caída de uno no la deje sin respuesta.

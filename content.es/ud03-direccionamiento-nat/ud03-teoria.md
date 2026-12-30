@@ -77,6 +77,8 @@ Para alta disponibilidad se pone **una NAT por zona**, y cada subred de aplicaci
 
 La NAT de la nube solo traduce **conexiones salientes**. Para publicar un servicio interno se usa un **balanceador** (UD04), nunca un reenvío de puertos: el balanceador termina la conexión, comprueba la salud de los servidores y reparte la carga.
 
+{{< ilustra id="ud03-nat" alt="Los servidores privados salen a internet por la pasarela NAT, que está en la subred pública y pone su dirección. Una conexión que empieza en internet no puede entrar." pie="Salir, sí; que entren desde fuera, no." >}}
+
 ## 3. IPv6 y la puerta de enlace solo de salida
 
 Con IPv6 no hay escasez ni NAT: cada instancia tiene una dirección global. Para conseguir el mismo efecto que una NAT («salir sí, entrar no»), AWS ofrece la **puerta de enlace solo de salida** (*egress-only internet gateway*): una ruta `::/0 → eigw-…` en la subred privada. Es gratuita, y por eso, en redes con mucho tráfico saliente, pasar a IPv6 ahorra el coste de procesamiento de la NAT.

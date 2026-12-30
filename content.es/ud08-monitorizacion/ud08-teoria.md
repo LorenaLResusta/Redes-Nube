@@ -44,6 +44,8 @@ Un **registro de flujo** (*VPC Flow Log*) guarda un resumen de cada conversació
 - **No** guardan el contenido de los paquetes ni las consultas al resolvedor DNS (para eso están los registros de consultas de Route 53 Resolver).
 - El segundo ejemplo, repetido miles de veces desde muchas IP, es un **escaneo**: los registros lo muestran aunque el grupo de seguridad lo haya parado.
 
+{{< ilustra id="ud08-flujo" alt="Un registro de flujo dice quién habló con quién, por qué puerto y si se aceptó o se rechazó. No guarda el contenido de la conversación." pie="Es la factura del teléfono: dice a quién se llamó, no lo que se dijo." >}}
+
 ### 1.1 Ver el contenido: réplica de tráfico
 
 **VPC Traffic Mirroring** copia los paquetes **completos** de una interfaz hacia un sensor (Suricata, Zeek, un analizador comercial) por un túnel VXLAN. Es el equivalente al puerto espejo de un conmutador físico. Se usa de forma selectiva, porque duplica el tráfico.
